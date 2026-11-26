@@ -1,0 +1,41 @@
+/* ==========================================================================
+   TRIPLE CROWN — Breakpoint overrides (loaded after style.css)
+   ========================================================================== */
+
+/* Tablet and below: navigation becomes a dropdown panel */
+@media (max-width: 60rem) {
+  :root { --header-h: 4rem; }
+
+  .nav-toggle {
+    display: inline-block; padding: 0.6rem 1rem;
+    background: transparent; color: var(--tc-white);
+    border: 1px solid var(--tc-steel); border-radius: var(--radius);
+    font: 500 var(--step--1) var(--font-body); cursor: pointer;
+  }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--tc-black); border-bottom: 1px solid var(--tc-charcoal);
+    max-height: calc(100vh - var(--header-h)); overflow-y: auto;
+  }
+  /* Only hide the menu when JS is running, so it never becomes unreachable */
+  .js .nav:not(.is-open) { display: none; }
+
+  .nav__list { flex-direction: column; align-items: stretch; gap: 0; padding: 0.5rem var(--gutter) 1.5rem; }
+  .nav a { display: block; padding: 0.9rem 0; font-size: var(--step-0); border-bottom: 1px solid var(--tc-graphite); }
+  .nav a[aria-current="page"] { box-shadow: none; }
+  .nav__sub {
+    position: static; min-width: 0; padding: 0 0 0 1rem;
+    background: transparent; border: 0;
+    opacity: 1; visibility: visible; transform: none;
+  }
+  .nav__sub a { padding: 0.7rem 0; color: var(--tc-steel); }
+
+  .site-footer__grid { grid-template-columns: 1fr 1fr; }
+  .site-footer__note { grid-column: 1 / -1; }
+}
+
+/* Phones */
+@media (max-width: 40rem) {
+  .site-footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .cluster .btn { flex: 1 1 100%; text-align: center; }
+}
