@@ -3,15 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact | TRIPLE CROWN CORP.</title>
-  <meta name="description" content="Get in touch with Triple Crown Corp.">
-  <link rel="icon" href="data:,"> <!-- placeholder; replace with the logo-based favicon later -->
+  <title>Contact | Triple Crown</title>
+  <meta name="description" content="Get in touch with Triple Crown.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/contact.css">
+  <style>
+    /* Same motion as the home page */
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    main h1 { animation: rise .8s var(--ease) both; }
+    main .lead { animation: rise .8s var(--ease) .12s both; }
+    .contact-form { animation: rise .8s var(--ease) .24s both; }
+
+    .btn { transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.98); }
+
+    .nav a[aria-current="page"] { box-shadow: none; }
+    .nav__list > li > a { position: relative; }
+    .nav__list > li > a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: var(--tc-silver); transform: scaleX(0); transform-origin: left;
+      transition: transform .25s var(--ease);
+    }
+    .nav__list > li > a:hover::after,
+    .nav__list > li > a[aria-current="page"]::after { transform: scaleX(1); }
+
+    /* Footer stays at the bottom on short pages */
+    body { min-height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+  </style>
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/script.js" defer></script>
   <script src="js/contact.js" defer></script>
@@ -21,29 +46,16 @@
 
   <header class="site-header">
     <div class="container site-header__inner">
-      <!-- Replace the text with <img src="assets/logo/..." alt="Triple Crown"> once the logo file is supplied -->
-      <a class="brand" href="index.html">TRIPLE CROWN CORP.</a>
+      <a class="brand" href="index.html">Triple Crown</a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__list">
           <li><a href="index.html">Home</a></li>
-          <li class="nav__item nav__item--has-sub">
-            <a href="motorcycles.html">Motorcycles</a>
-            <ul class="nav__sub">
-              <li><a href="motorcycles.html#underbone">Underbone</a></li>
-              <li><a href="motorcycles.html#sport-commuter">Sport-Commuter</a></li>
-              <li><a href="motorcycles.html#naked">Naked</a></li>
-              <li><a href="motorcycles.html#sportbike">Sportbike</a></li>
-              <li><a href="motorcycles.html#utility-pantra">Utility and Pantra</a></li>
-            </ul>
-          </li>
-          <li><a href="technology.html">Technology</a></li>
-          <li><a href="engineering.html">Engineering</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html#motorcycles">Motorcycles</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -87,15 +99,13 @@
   <footer class="site-footer">
     <div class="container site-footer__grid">
       <div>
-        <a class="brand" href="index.html">TRIPLE CROWN CORP.</a>
+        <span class="brand">Royalty Industries</span>
         <p class="site-footer__motto">The Prodigal Son Returns</p>
       </div>
       <ul class="site-footer__links">
-        <li><a href="motorcycles.html">Motorcycles</a></li>
-        <li><a href="technology.html">Technology</a></li>
-        <li><a href="engineering.html">Engineering</a></li>
-        <li><a href="community.html">Community</a></li>
-        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#motorcycles">Motorcycles</a></li>
+        <li><a href="index.html#about">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
       <p class="site-footer__note">Motorcycles shown on this site are concepts or planned products. None are currently available for purchase.</p>
