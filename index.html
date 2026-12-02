@@ -1,89 +1,332 @@
 <!DOCTYPE html>
-<!--
-  PAGE TEMPLATE. Copy this file to start each new page, then change:
-  <title>, meta description, and everything inside <main>.
-  The header and footer must stay identical on every page.
--->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Royalty Industries INC.</title>
-  <meta name="description" content="Short description of this page.">
-  <link rel="icon" href="data:,"> <!-- placeholder; replace with the logo-based favicon later -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/responsive.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="js/script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple Crown | Concept Motorcycles</title>
+<meta name="description" content="Triple Crown by Royalty Industries: concept motorcycles in development. Meet the first two prototypes.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --black:#000;--graphite:#1a1a1a;--charcoal:#2b2b2b;--steel:#8c9196;--silver:#c3c7cc;--white:#fff;
+  --display:"Saira Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.2,.6,.2,1);
+  --gutter:clamp(1.25rem,4vw,2.5rem);
+  --header-h:4.5rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--black);color:var(--white);font:1rem/1.6 var(--body)}
+body:has(dialog[open]){overflow:hidden}
+main{flex:1}
+img{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0;max-width:62ch}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(3.25rem,1.6rem + 8vw,7rem)}
+h2{font-size:clamp(2rem,1.4rem + 2.4vw,3.25rem)}
+h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
+:focus-visible{outline:2px solid var(--silver);outline-offset:3px}
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:clamp(4rem,8vw,7.5rem)}
+.alt{background:var(--graphite)}
+.stack>*+*{margin-top:1.5rem}
+.lead{font-size:1.25rem;color:var(--silver)}
+.cluster{display:flex;flex-wrap:wrap;gap:1rem}
+.skip{position:absolute;left:var(--gutter);top:-4rem;z-index:200;padding:.75rem 1rem;background:var(--white);color:var(--black)}
+.skip:focus{top:.75rem}
+
+/* Buttons */
+.btn{display:inline-block;padding:.9rem 1.75rem;font:600 1.0625rem var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--white);background:transparent;border:1px solid var(--steel);border-radius:2px;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--primary{background:var(--white);color:var(--black);border-color:var(--white)}
+.btn--primary:hover{background:var(--silver);border-color:var(--silver)}
+.btn--secondary:hover{background:var(--white);border-color:var(--white);color:var(--black)}
+
+/* Header and nav */
+.site-header{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:1px solid var(--charcoal)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--header-h)}
+.brand{font:700 1.5rem var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.nav ul{display:flex;gap:2rem;margin:0;padding:0;list-style:none}
+.nav a{position:relative;display:inline-block;padding-block:.5rem;font-size:.875rem;font-weight:500;color:var(--silver);text-decoration:none;transition:color .2s var(--ease)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--silver);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav a:hover,.nav a[aria-current]{color:var(--white)}
+.nav a:hover::after,.nav a[aria-current]::after{transform:scaleX(1)}
+.nav-toggle{display:none}
+
+/* Hero: one entrance sequence on load */
+.hero{padding-block:clamp(5rem,16vw,11rem)}
+.hero .wrap>*{animation:rise .8s var(--ease) both}
+.hero .wrap>:nth-child(2){animation-delay:.12s}
+.hero .wrap>:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Scroll reveal */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease) var(--d,0s),transform .6s var(--ease) var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Photo frame (shows "Concept photo" until your image loads) */
+.media{position:relative;display:grid;place-items:center;aspect-ratio:16/10;margin:0;overflow:hidden;background:var(--graphite);border-bottom:1px solid var(--charcoal)}
+.media::before{content:"Concept photo";font:600 1rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--steel)}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.media--contain{background:var(--black)}
+.media--contain img{object-fit:contain}
+
+/* Bike cards */
+.bikes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.5rem;margin-top:3rem}
+.bike-card{display:block;width:100%;padding:0;text-align:left;font:inherit;color:inherit;background:var(--graphite);border:1px solid var(--charcoal);border-radius:2px;overflow:hidden;cursor:pointer;transition:border-color .2s var(--ease),transform .2s var(--ease)}
+.bike-card:hover{border-color:var(--silver);transform:translateY(-3px)}
+.bike-card:hover .media img{transform:scale(1.05)}
+.bike-card__body{display:block;padding:1.25rem 1.5rem 1.5rem}
+.bike-card__title{display:block;font:700 clamp(1.5rem,1.2rem + 1.2vw,2rem)/1 var(--display);text-transform:uppercase}
+.bike-card__cta{display:block;margin-top:.75rem;font-size:.875rem;color:var(--silver)}
+
+/* Detail pop-up */
+.bike-dialog{width:min(56rem,calc(100% - 2 * var(--gutter)));max-height:calc(100dvh - 2rem);padding:0;color:var(--white);background:var(--graphite);border:1px solid var(--charcoal);border-radius:2px}
+.bike-dialog::backdrop{background:rgb(0 0 0 / .8)}
+.bike-dialog[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.dialog-body{display:grid;gap:1.25rem;padding:0 1.5rem 1.5rem}
+.dialog-body .media{margin-inline:-1.5rem}
+.dialog-body .btn{justify-self:start}
+.specs{margin:0;padding:0;list-style:none;display:grid;gap:.5rem;color:var(--silver)}
+
+/* About and roadmap */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.road{list-style:none;margin:0;padding:0;border-left:1px solid var(--charcoal)}
+.road li{position:relative;padding:0 0 1.75rem 1.75rem}
+.road li::before{content:"";position:absolute;left:-.4rem;top:.3rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--graphite);border:2px solid var(--steel)}
+.road li.done::before{background:var(--silver);border-color:var(--silver)}
+.road strong{display:block;font:700 1.25rem var(--display);letter-spacing:.04em;text-transform:uppercase}
+.road span{color:var(--steel);font-size:.9rem}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--charcoal);padding-top:4rem}
+.foot{display:grid;grid-template-columns:2fr 1fr 2fr;gap:3rem}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.foot a{color:var(--silver);text-decoration:none;font-size:.875rem;transition:color .2s var(--ease)}
+.foot a:hover{color:var(--white)}
+.foot-brand{font:700 1.4rem var(--display);letter-spacing:.14em;text-transform:uppercase}
+.foot p{color:var(--silver)}
+.foot .note{font-size:.875rem;color:var(--steel)}
+.base{margin-top:3rem;padding-block:1.5rem;border-top:1px solid var(--charcoal);font-size:.875rem;color:var(--steel)}
+
+/* Mobile */
+@media(max-width:48rem){
+  .nav-toggle{display:block;padding:.5rem 1rem;color:var(--white);background:none;border:1px solid var(--steel);border-radius:2px;font:600 .95rem var(--display);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--black);border-bottom:1px solid var(--charcoal)}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:.5rem var(--gutter) 1rem}
+  .nav a{display:block;padding:.85rem 0}
+  .split,.foot{grid-template-columns:1fr;gap:2rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <!-- Replace the text with <img src="assets/logo/..." alt="Triple Crown"> once the logo file is supplied -->
-      <a class="brand" href="index.html">TRIPLE CROWN</a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
-
-      <nav class="nav" id="site-nav" aria-label="Main">
-        <ul class="nav__list">
-          <li><a href="index.html">Home</a></li>
-          <li class="nav__item nav__item--has-sub">
-            <a href="motorcycles.html">Motorcycles</a>
-            <ul class="nav__sub">
-              <li><a href="motorcycles.html#underbone">Underbone</a></li>
-              <li><a href="motorcycles.html#sport-commuter">Sport-Commuter</a></li>
-              <li><a href="motorcycles.html#naked">Naked</a></li>
-              <li><a href="motorcycles.html#sportbike">Sportbike</a></li>
-              <li><a href="motorcycles.html#utility-pantra">Utility and Pantra</a></li>
-            </ul>
-          </li>
-          <li><a href="technology.html">Technology</a></li>
-          <li><a href="engineering.html">Engineering</a></li>
-          <li><a href="community.html">Community</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="section">
-      <div class="container stack">
-        <h1>TRIPLE CROWN</h1>
-        <p class="lead">King SLayer</p>
-        <div class="cluster">
-          <a class="btn btn--primary" href="motorcycles.html">Explore motorcycles</a>
-          <a class="btn btn--secondary" href="engineering.html">Our engineering</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container site-footer__grid">
-      <div>
-        <a class="brand" href="index.html">Royalty Industries INC.</a>
-        <p class="site-footer__motto">The Prodigal Son Returns</p>
-      </div>
-      <ul class="site-footer__links">
-        <li><a href="motorcycles.html">Motorcycles</a></li>
-        <li><a href="technology.html">Technology</a></li>
-        <li><a href="engineering.html">Engineering</a></li>
-        <li><a href="community.html">Community</a></li>
-        <li><a href="about.html">About Us</a></li>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#home">Triple Crown</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#motorcycles">Motorcycles</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <p class="site-footer__note">Motorcycles shown on this site are concepts or planned products. None are currently available for purchase.</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="home">
+    <div class="wrap">
+      <h1>Triple Crown</h1>
+      <!-- EDIT: one line that says what you do -->
+      <p class="lead">Concept motorcycles, designed in the Philippines.</p>
+      <div class="cluster">
+        <a class="btn btn--primary" href="#motorcycles">Explore motorcycles</a>
+        <a class="btn btn--secondary" href="#about">Our story</a>
+      </div>
     </div>
-    <div class="container site-footer__base">
-      <p>&copy; <span data-year>2026</span> Triple Crown</p>
+  </section>
+
+  <section class="section" id="motorcycles">
+    <div class="wrap">
+      <div class="stack reveal">
+        <h2>Motorcycles</h2>
+        <p class="lead">Two concepts in development. Select one to see more.</p>
+      </div>
+
+      <div class="bikes">
+        <!-- BIKE 1 -->
+        <div class="reveal">
+          <button class="bike-card" type="button" data-open="bike-1">
+            <span class="media">
+              <!-- EDIT: your photo file name (in the images folder) and a short description for alt -->
+              <img src="images/bike-1.jpg" alt="Concept One motorcycle prototype" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="bike-card__body">
+              <span class="bike-card__title">Concept One</span> <!-- EDIT: bike name -->
+              <span class="bike-card__cta">View details</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- BIKE 2 -->
+        <div class="reveal" style="--d:.12s">
+          <button class="bike-card" type="button" data-open="bike-2">
+            <span class="media">
+              <!-- EDIT: your photo file name (in the images folder) and a short description for alt -->
+              <img src="images/bike-2.jpg" alt="Concept Two motorcycle prototype" loading="lazy" onerror="this.remove()">
+            </span>
+            <span class="bike-card__body">
+              <span class="bike-card__title">Concept Two</span> <!-- EDIT: bike name -->
+              <span class="bike-card__cta">View details</span>
+            </span>
+          </button>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="section alt" id="about">
+    <div class="wrap split">
+      <div class="stack reveal">
+        <h2>About</h2>
+        <!-- EDIT: tell your story in your own words -->
+        <p>Triple Crown is a motorcycle concept project by Royalty Industries. We are designing our first bikes from the ground up, starting with concepts and early prototypes.</p>
+        <p>Everything on this site is a work in progress. We share it openly so you can follow the build from the first sketch.</p>
+      </div>
+      <!-- EDIT: change the steps and add class="done" to the ones you have finished -->
+      <ol class="road reveal" style="--d:.12s">
+        <li class="done"><strong>Concept designs</strong><span>Two concepts photographed and shown on this site.</span></li>
+        <li><strong>3D models</strong><span>Next: digital models of both bikes.</span></li>
+        <li><strong>Working prototype</strong><span>Planned.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap stack reveal">
+      <h2>Contact</h2>
+      <p class="lead">Questions, feedback, or want to follow the build? Send us a message.</p>
+      <a class="btn btn--primary" href="contact.html">Send a message</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="stack">
+        <div class="foot-brand">Royalty Industries</div>
+        <p>The Prodigal Son Returns</p>
+      </div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#motorcycles">Motorcycles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="note">Motorcycles shown on this site are concepts or planned products. None are currently available for purchase.</p>
+    </div>
+    <div class="base">© 2026 Triple Crown</div>
+  </div>
+</footer>
+
+<!-- Detail pop-ups. The name and photo are copied from the cards above. -->
+<dialog class="bike-dialog" id="bike-1" aria-labelledby="bike-1-title">
+  <div class="dialog-body">
+    <div class="media media--contain"><img alt=""></div>
+    <h3 id="bike-1-title">Concept One</h3>
+    <!-- EDIT: two or three sentences about the design -->
+    <p>Describe the idea behind this bike: who it is for and what makes it different.</p>
+    <ul class="specs">
+      <li>Status: Concept, no 3D model yet</li>
+      <!-- EDIT: add rough targets only, for example <li>Target engine: ...</li> -->
+    </ul>
+    <button class="btn btn--secondary" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<dialog class="bike-dialog" id="bike-2" aria-labelledby="bike-2-title">
+  <div class="dialog-body">
+    <div class="media media--contain"><img alt=""></div>
+    <h3 id="bike-2-title">Concept Two</h3>
+    <!-- EDIT: two or three sentences about the design -->
+    <p>Describe the idea behind this bike: who it is for and what makes it different.</p>
+    <ul class="specs">
+      <li>Status: Concept, no 3D model yet</li>
+      <!-- EDIT: add rough targets only -->
+    </ul>
+    <button class="btn btn--secondary" type="button" data-close>Close</button>
+  </div>
+</dialog>
+
+<script>
+// Mobile menu
+var toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('nav');
+toggle.addEventListener('click', function () {
+  var open = nav.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+nav.addEventListener('click', function (e) {
+  if (e.target.closest('a')) { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+});
+
+// Fade-in on scroll
+var reveal = new IntersectionObserver(function (entries, obs) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(function (el) { reveal.observe(el); });
+
+// Highlight the nav link for the section you are viewing
+var links = Array.from(document.querySelectorAll('.nav a'));
+var spy = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (!e.isIntersecting) return;
+    links.forEach(function (a) { a.removeAttribute('aria-current'); });
+    var match = links.find(function (a) { return a.hash === '#' + e.target.id; });
+    if (match) match.setAttribute('aria-current', 'location');
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+// Bike pop-ups
+document.querySelectorAll('[data-open]').forEach(function (card) {
+  card.addEventListener('click', function () {
+    var dialog = document.getElementById(card.dataset.open);
+    var photo = card.querySelector('img'), shown = dialog.querySelector('img');
+    if (photo) { shown.src = photo.currentSrc || photo.src; shown.alt = photo.alt; }
+    dialog.querySelector('h3').textContent = card.querySelector('.bike-card__title').textContent;
+    dialog.showModal();
+  });
+});
+document.querySelectorAll('dialog').forEach(function (dialog) {
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.querySelectorAll('[data-close]').forEach(function (btn) {
+    btn.addEventListener('click', function () { dialog.close(); });
+  });
+});
+</script>
 </body>
 </html>
