@@ -52,7 +52,8 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
 /* Header and nav */
 .site-header{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:1px solid var(--charcoal)}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--header-h)}
-.brand{font:700 1.5rem var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:.65rem;font:700 1.5rem var(--display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.brand-mark{width:3rem;height:3rem;object-fit:contain;flex:none}
 .nav ul{display:flex;gap:2rem;margin:0;padding:0;list-style:none}
 .nav a{position:relative;display:inline-block;padding-block:.5rem;font-size:.875rem;font-weight:500;color:var(--silver);text-decoration:none;transition:color .2s var(--ease)}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--silver);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
@@ -139,7 +140,7 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="#home">Triple Crown</a>
+    <a class="brand" href="#home"><img class="brand-mark" src="assets/logo/file_000000000de881f9b0d13ab089f8afa8.png" alt=""><span>Triple Crown</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Main">
       <ul>
@@ -178,11 +179,11 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
         <div class="reveal">
           <button class="bike-card" type="button" data-open="bike-1">
             <span class="media">
-              <!-- EDIT: your photo file name (in the images folder) and a short description for alt -->
-              <img src="images/bike-1.jpg" alt="Concept One motorcycle prototype" loading="lazy" onerror="this.remove()">
+              <!-- EDIT: your photo file name (in assets/motorcycles) and a short description for alt -->
+              <img src="assets/motorcycles/dbc55a8961841387f214e421db55b996_edit_64167820192032.png" alt="Concept One motorcycle prototype" loading="lazy" onerror="this.remove()">
             </span>
             <span class="bike-card__body">
-              <span class="bike-card__title">Concept One</span> <!-- EDIT: bike name -->
+              <span class="bike-card__title">CRX150-SF</span> <!-- EDIT: bike name -->
               <span class="bike-card__cta">View details</span>
             </span>
           </button>
@@ -192,11 +193,11 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
         <div class="reveal" style="--d:.12s">
           <button class="bike-card" type="button" data-open="bike-2">
             <span class="media">
-              <!-- EDIT: your photo file name (in the images folder) and a short description for alt -->
-              <img src="images/bike-2.jpg" alt="Concept Two motorcycle prototype" loading="lazy" onerror="this.remove()">
+              <!-- EDIT: your photo file name (in assets/motorcycles) and a short description for alt -->
+              <img src="assets/motorcycles/002a310386b9a7d2a37126ad89b34df2_edit_64318228858172.png" alt="Concept Two motorcycle prototype" loading="lazy" onerror="this.remove()">
             </span>
             <span class="bike-card__body">
-              <span class="bike-card__title">Concept Two</span> <!-- EDIT: bike name -->
+              <span class="bike-card__title">VSR150</span> <!-- EDIT: bike name -->
               <span class="bike-card__cta">View details</span>
             </span>
           </button>
@@ -255,12 +256,15 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
 <dialog class="bike-dialog" id="bike-1" aria-labelledby="bike-1-title">
   <div class="dialog-body">
     <div class="media media--contain"><img alt=""></div>
-    <h3 id="bike-1-title">Concept One</h3>
-    <!-- EDIT: two or three sentences about the design -->
-    <p>Describe the idea behind this bike: who it is for and what makes it different.</p>
+    <h3 id="bike-1-title">CRX150-SF</h3>
+    <p>A stripped-back streetfighter concept built for assertive urban riding. Its specified 62 × 50 mm DOHC four-valve engine delivers 25 hp and 18 Nm of torque, with a 13.8:1 compression ratio. The optional Royalty Package is planned to add a quickshifter, radial brakes, and track-tuned suspension.</p>
     <ul class="specs">
-      <li>Status: Concept, no 3D model yet</li>
-      <!-- EDIT: add rough targets only, for example <li>Target engine: ...</li> -->
+      <li>Engine: 62 × 50 mm DOHC, 4 valves</li>
+      <li>Power: 25 hp</li>
+      <li>Torque: 18 Nm</li>
+      <li>Compression ratio: 13.8:1</li>
+      <li>Royalty Package: quickshifter, radial brakes, track-tuned suspension</li>
+      <li>Status: Concept; specifications may change during development</li>
     </ul>
     <button class="btn btn--secondary" type="button" data-close>Close</button>
   </div>
@@ -269,12 +273,15 @@ h3{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
 <dialog class="bike-dialog" id="bike-2" aria-labelledby="bike-2-title">
   <div class="dialog-body">
     <div class="media media--contain"><img alt=""></div>
-    <h3 id="bike-2-title">Concept Two</h3>
-    <!-- EDIT: two or three sentences about the design -->
-    <p>Describe the idea behind this bike: who it is for and what makes it different.</p>
+    <h3 id="bike-2-title">VSR150</h3>
+    <p>A sport roadster concept designed to balance responsive performance with relaxed, upright ergonomics for city rides and weekend roads. It shares the specified 62 × 50 mm DOHC four-valve engine, with 25 hp, 18 Nm of torque, and a 13.8:1 compression ratio. Planned Royalty Packages add upgraded braking and suspension.</p>
     <ul class="specs">
-      <li>Status: Concept, no 3D model yet</li>
-      <!-- EDIT: add rough targets only -->
+      <li>Engine: 62 × 50 mm DOHC, 4 valves</li>
+      <li>Power: 25 hp</li>
+      <li>Torque: 18 Nm</li>
+      <li>Compression ratio: 13.8:1</li>
+      <li>Royalty Package: upgraded braking and suspension</li>
+      <li>Status: Concept; specifications may change during development</li>
     </ul>
     <button class="btn btn--secondary" type="button" data-close>Close</button>
   </div>
@@ -330,3 +337,5 @@ document.querySelectorAll('dialog').forEach(function (dialog) {
 </script>
 </body>
 </html>
+
+
